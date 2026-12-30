@@ -1,1 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2) fixed;
+}
+
+main.container {
+  max-width: 640px;
+  margin-top: 40px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  text-align: center;
+  font-weight: 700;
+  color: #4f46e5 !important;
+  margin-bottom: 20px;
+}
+
+h1::before { content: "✅ "; }
+
+.alert-info {
+  text-align: center;
+  font-weight: 600;
+  color: #3730a3;
+  background: #eef2ff;
+  border: none;
+  border-radius: 12px;
+}
+
+.form-control { border-radius: 10px; }
+
+.btn-primary {
+  --bs-btn-bg: #4f46e5;
+  --bs-btn-border-color: #4f46e5;
+  --bs-btn-hover-bg: #4338ca;
+  --bs-btn-hover-border-color: #4338ca;
+}
+
+.list-group { gap: 10px; }
+
+.list-group-item {
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  padding: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.list-group-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,27 @@
+<ul class="list-group">
+  @for (task of store.tasks(); track task.id) {
+    <li class="list-group-item d-flex align-items-center gap-2">
+      @if (editingId() === task.id) {
+        <input #edit class="form-control" [value]="task.title"
+               (keyup.enter)="save(task.id, edit.value)">
+        <button class="btn btn-sm btn-success"
+                (click)="save(task.id, edit.value)">Save</button>
+        <button class="btn btn-sm btn-outline-secondary"
+                (click)="editingId.set(null)">Cancel</button>
+      } @else {
+        <input type="checkbox" class="form-check-input mt-0"
+               [checked]="task.done" (change)="store.toggle(task.id)">
+        <span class="flex-grow-1"
+              [class.text-decoration-line-through]="task.done">
+          {{ task.title }}
+        </span>
+        <button class="btn btn-sm btn-outline-secondary"
+                (click)="editingId.set(task.id)">Edit</button>
+        <button class="btn btn-sm btn-outline-danger"
+                (click)="store.remove(task.id)">Delete</button>
+      }
+    </li>
+  } @empty {
+    <li class="list-group-item">No tasks yet.</li>
+  }
+</ul>

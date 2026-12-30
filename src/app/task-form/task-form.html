@@ -1,0 +1,6 @@
+<div class="input-group mb-3">
+  <input #box class="form-control" placeholder="Add a task"
+         (keyup.enter)="store.add(box.value); box.value = ''">
+  <button class="btn btn-primary"
+          (click)="store.add(box.value); box.value = ''">Add</button>
+</div>  

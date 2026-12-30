@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { TaskForm } from './task-form/task-form';
+import { TaskList } from './task-list/task-list';
+import { TaskSummary } from './task-summary/task-summary';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [TaskSummary, TaskForm, TaskList],
   templateUrl: './app.html',
-  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('task-manager');
-}
+export class App {}
